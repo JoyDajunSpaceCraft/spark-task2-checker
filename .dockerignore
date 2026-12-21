@@ -1,0 +1,7 @@
+.git
+upstream
+data
+adapters
+logs
+__pycache__
+*.safetensors
