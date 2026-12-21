@@ -1,0 +1,40 @@
+# Configuration of training/train_checker.py. Every value can be overridden on the
+# command line with --set key=value (for example --set model_path=/models/Qwen3-8B).
+
+# --- paths (all local; nothing is downloaded) ---
+model_path: /models/Qwen3-8B            # base model directory
+train_file: data/checker/train.jsonl
+dev_file: data/checker/dev.jsonl
+output_dir: adapters/checker-qwen3-8b-lora   # the LoRA adapter and the logs are written here
+
+# --- reproducibility ---
+seed: 13
+
+# --- input ---
+max_evidence_chars: 3000                # same cut as the package default max_passage_chars
+max_tokens: 1024                        # longer examples get their evidence shortened until they fit
+
+# --- LoRA ---
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- optimisation ---
+epochs: 2
+batch_size: 4
+grad_accum: 4                           # effective batch = batch_size x grad_accum = 16
+learning_rate: 1.0e-4
+weight_decay: 0.0
+warmup_ratio: 0.05
+max_grad_norm: 1.0
+dtype: bf16                             # bf16 | fp16 | fp32
+gradient_checkpointing: false           # set true if GPU memory runs out (slower)
+
+# --- evaluation and logging ---
+eval_batch_size: 16
+eval_every_steps: 0                     # 0 = evaluate on dev at the end of every epoch only
+log_every_steps: 20
+max_steps: 0                            # 0 = no limit; a small number gives a quick dry run
+max_train_rows: 0                       # 0 = all rows
+max_dev_rows: 0                         # 0 = all rows
