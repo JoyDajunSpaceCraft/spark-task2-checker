@@ -1,0 +1,9 @@
+{
+  "question": "Does vitamin D supplementation reduce fracture risk in older adults?",
+  "answer": "Vitamin D supplementation reduces the risk of fractures in older adults. Vitamin D supplementation raises serum 25-hydroxyvitamin D levels.",
+  "passages": [
+    {"doc_id": "PMID:1001", "text": "In this randomized trial of adults aged 65 years and older, vitamin D supplementation significantly reduced the incidence of fractures compared with placebo (relative risk 0.78)."},
+    {"doc_id": "PMID:1002", "text": "Among older adults, vitamin D supplementation did not reduce the risk of fractures compared with placebo (hazard ratio 1.01; 95% CI 0.94 to 1.08)."},
+    {"doc_id": "PMID:1003", "text": "Serum 25-hydroxyvitamin D levels rose from a mean of 30 ng/mL to 41 ng/mL in participants who received vitamin D supplementation."}
+  ]
+}

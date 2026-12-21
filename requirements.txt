@@ -1,0 +1,4 @@
+torch>=2.3
+transformers>=4.51
+# optional, only when a LoRA adapter path is configured:
+# peft>=0.11
